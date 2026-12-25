@@ -1,0 +1,128 @@
+{
+  "sales_period": [
+    "2009-12-01 07:45:00",
+    "2011-12-09 12:50:00"
+  ],
+  "cleaning_log": [
+    {
+      "step": "Raw rows",
+      "rows": 1067371,
+      "note": "Source rows across both years"
+    },
+    {
+      "step": "Missing description",
+      "rows": 4382,
+      "note": "Kept if other fields are valid; name filled from the product's most common description"
+    },
+    {
+      "step": "Missing customer ID",
+      "rows": 243007,
+      "note": "Kept; customer is not used for demand"
+    },
+    {
+      "step": "Exact duplicate rows removed",
+      "rows": 34335,
+      "note": "Mostly 1-9 Dec 2010, which appears in both yearly sheets of the source"
+    },
+    {
+      "step": "Non-product codes removed",
+      "rows": 5980,
+      "note": "Postage, fees, manual entries, gift vouchers and samples"
+    },
+    {
+      "step": "Stock adjustments set aside",
+      "rows": 5868,
+      "note": "Zero-price rows with no customer: write-offs, counts and corrections"
+    },
+    {
+      "step": "Cancellation rows",
+      "rows": 17914,
+      "note": "Not demand; used only to find orders cancelled in the same week"
+    },
+    {
+      "step": "Other unusable rows removed",
+      "rows": 60,
+      "note": "Free items to customers and zero or negative values"
+    },
+    {
+      "step": "Orders cancelled in the same week removed",
+      "rows": 1706,
+      "note": "Includes two mistaken orders of 80,995 and 74,215 units"
+    },
+    {
+      "step": "Order lines used as demand",
+      "rows": 1001508,
+      "note": "Final demand rows"
+    }
+  ],
+  "supplier_log": [
+    {
+      "step": "Raw delivery lines",
+      "rows": 10324,
+      "note": "2006-2015"
+    },
+    {
+      "step": "Warehouse-shipped lines set aside",
+      "rows": 5404,
+      "note": "Vendor is the distribution centre, not a manufacturer"
+    },
+    {
+      "step": "Purchase-order date missing",
+      "rows": 328,
+      "note": "On-time measures kept; lead time left blank"
+    },
+    {
+      "step": "Delivery on or before order date",
+      "rows": 357,
+      "note": "Treated as recording errors; lead time left blank"
+    },
+    {
+      "step": "Direct supplier lines analysed",
+      "rows": 4920,
+      "note": "72 vendors"
+    }
+  ],
+  "checks": [
+    {
+      "check": "One row per product and week",
+      "passed": true
+    },
+    {
+      "check": "Every product covers every week",
+      "passed": true
+    },
+    {
+      "check": "Weeks are consecutive Sundays",
+      "passed": true
+    },
+    {
+      "check": "Units are present and never negative",
+      "passed": true
+    },
+    {
+      "check": "Revenue is zero exactly when units are zero",
+      "passed": true
+    },
+    {
+      "check": "Largest order never exceeds weekly units",
+      "passed": true
+    },
+    {
+      "check": "Simulated stock is never negative",
+      "passed": true
+    },
+    {
+      "check": "Simulated records carry the synthetic label",
+      "passed": true
+    },
+    {
+      "check": "Lost units occur only in weeks with stockout days",
+      "passed": true
+    }
+  ],
+  "products_in_source": 4702,
+  "products_modelled": 600,
+  "revenue_share_modelled": 0.5850450084709468,
+  "zero_week_share": 0.12567307692307692,
+  "simulated_fill_rate": 0.8746067997478854
+}

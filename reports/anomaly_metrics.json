@@ -1,0 +1,49 @@
+{
+  "weeks_judged": 54600,
+  "flag_rate": 0.06474358974358975,
+  "by_kind": {
+    "Demand surge": 1321,
+    "Demand drop": 959,
+    "Bulk order": 797,
+    "No sales": 424,
+    "Price shift": 33,
+    "Unusual order mix": 1
+  },
+  "by_detector": {
+    "Robust z-score": 3100,
+    "Both": 401,
+    "Isolation Forest": 34
+  },
+  "injection_test": [
+    {
+      "injected": "3x surge",
+      "planted": 178,
+      "found_z_score": 0.06741573033707865,
+      "found_isolation_forest": 0.011235955056179775,
+      "found_either": 0.07303370786516854
+    },
+    {
+      "injected": "5x surge",
+      "planted": 178,
+      "found_z_score": 0.30337078651685395,
+      "found_isolation_forest": 0.016853932584269662,
+      "found_either": 0.3146067415730337
+    },
+    {
+      "injected": "10x surge",
+      "planted": 178,
+      "found_z_score": 0.6123595505617978,
+      "found_isolation_forest": 0.02247191011235955,
+      "found_either": 0.6235955056179775
+    },
+    {
+      "injected": "Demand stops",
+      "planted": 178,
+      "found_z_score": 0.8202247191011236,
+      "found_isolation_forest": 0.07303370786516854,
+      "found_either": 0.8202247191011236
+    }
+  ],
+  "write_offs": 3362,
+  "unusual_write_offs": 239
+}
