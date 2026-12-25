@@ -28,7 +28,9 @@ def sheet_csv_url(link: str) -> str:
             "This is not a Google Sheets link. It should start with https://docs.google.com/spreadsheets/d/"
         )
     tab = re.search(r"gid=(\d+)", f"{parts.query}&{parts.fragment}")
-    return f"https://docs.google.com/spreadsheets/d/{match[1]}/export?format=csv&gid={tab[1] if tab else 0}"
+    address = f"https://docs.google.com/spreadsheets/d/{match[1]}/export?format=csv"
+    # Links from the Share button name no tab. Google then exports the first one, whatever its number.
+    return f"{address}&gid={tab[1]}" if tab else address
 
 
 class _GoogleOnlyRedirects(urllib.request.HTTPRedirectHandler):

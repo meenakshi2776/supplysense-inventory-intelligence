@@ -27,10 +27,10 @@ def sales_table(weeks=30, items=("Rice", "Oil"), per_day=5):
 
 @pytest.mark.parametrize(
     "link, tab",
-    [(f"{SHEET}/edit#gid=42", "42"), (f"{SHEET}/edit?gid=7#gid=7", "7"), (f"{SHEET}/edit?usp=sharing", "0")],
+    [(f"{SHEET}/edit#gid=42", "42"), (f"{SHEET}/edit?gid=7#gid=7", "7"), (f"{SHEET}/edit?usp=sharing", None)],
 )
 def test_sheet_link_becomes_csv_export(link, tab):
-    assert sheet_csv_url(link) == f"{SHEET}/export?format=csv&gid={tab}"
+    assert sheet_csv_url(link) == f"{SHEET}/export?format=csv" + (f"&gid={tab}" if tab else "")
 
 
 @pytest.mark.parametrize(
