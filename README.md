@@ -2,7 +2,9 @@
 
 SupplySense helps a small retailer answer three questions every Monday: what will sell, what is about to run out, and how much to order. It combines demand forecasting, stockout prediction, reorder calculations, anomaly detection and supplier analytics in one Streamlit application.
 
-**Live application:** not deployed yet. See [Deployment](#deployment).
+**Live application:** https://supplysense-inventory.streamlit.app
+
+[![tests](https://github.com/meenakshi2776/supplysense-inventory-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/meenakshi2776/supplysense-inventory-intelligence/actions/workflows/tests.yml)
 
 ![Executive overview](docs/images/overview.png)
 
@@ -151,7 +153,9 @@ pytest
 
 ## Deployment
 
-The repository is ready for Streamlit Community Cloud: sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub, choose **Create app**, select this repository, branch `main` and file `app.py`, and pick Python 3.13 under advanced settings. No secrets are needed.
+The app runs on Streamlit Community Cloud at https://supplysense-inventory.streamlit.app and updates when `main` changes. Free apps sleep when unused, so the first visit may take a minute.
+
+To deploy your own copy: fork the repository, sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub, choose **Create app**, select your fork, branch `main` and file `app.py`, and pick Python 3.13 under advanced settings. No secrets are needed.
 
 ## Project structure
 
