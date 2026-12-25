@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="32" viewBox="0 0 190 32" role="img" aria-label="SupplySense">
+  <rect x="1" y="17" width="6" height="11" rx="1.5" fill="#1f5fae"/>
+  <rect x="10" y="10" width="6" height="18" rx="1.5" fill="#1f5fae"/>
+  <rect x="19" y="4" width="6" height="24" rx="1.5" fill="#f47230"/>
+  <text x="34" y="24" font-family="Source Sans Pro, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1c2430">SupplySense</text>
+</svg>
