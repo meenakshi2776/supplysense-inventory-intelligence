@@ -1,0 +1,11 @@
+# Everything needed to rebuild the data, retrain the models and run the tests.
+-r requirements.txt
+scikit-learn==1.9.1
+xgboost==3.5.0
+rdata==1.1.0
+matplotlib>=3.9
+nbconvert>=7.16
+ipykernel>=6.29
+pytest>=8.0
+ruff>=0.8
+playwright>=1.45

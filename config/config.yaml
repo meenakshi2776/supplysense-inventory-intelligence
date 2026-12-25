@@ -1,0 +1,72 @@
+# All tunable parameters live here. Nothing below is derived from the test period.
+seed: 42
+
+sources:
+  sales:
+    url: https://raw.githubusercontent.com/allanvc/onlineretail2/master/data/onlineretail2.rda
+    filename: onlineretail2.rda
+    sha256: be2480b1fcb1fa123f90d731f63ab3cf44f6c97cba0a38eabee93759d411c6f7
+  supplier:
+    url: https://raw.githubusercontent.com/Santosh4349/FedEx-Supply-Chain-EDA/main/SCMS_Delivery_History_Dataset.csv
+    filename: SCMS_Delivery_History_Dataset.csv
+    sha256: 918b992dd3e8d4b64d2a727b2c4ea607603d0c58f19484e73f7b78528c6a8673
+
+calendar:            # weeks are labelled by their closing Sunday
+  first_week: 2009-12-13
+  last_week: 2011-12-04
+  train_end: 2011-05-29
+  validation_end: 2011-08-28
+
+product_selection:   # evaluated on training weeks only
+  min_active_weeks: 40
+  recent_weeks: 13
+  min_recent_active_weeks: 6
+  max_products: 600
+
+forecasting:
+  horizons: [1, 2, 3, 4]
+  first_origin_week: 26     # weeks of history needed before the first training origin
+  random_forest: {n_estimators: 200, min_samples_leaf: 8, max_features: 0.4, max_samples: 0.5}
+  xgboost: {n_estimators: 450, learning_rate: 0.04, max_depth: 6, min_child_weight: 20, subsample: 0.8, colsample_bytree: 0.7, reg_lambda: 5.0}
+  tweedie_power: 1.4
+  max_abs_bias: 0.10       # models that miss total demand by more than this are not eligible
+
+inventory_simulation:       # SYNTHETIC: none of these values come from the retailer
+  start: 2010-03-01
+  planned_lead_days: [7, 10, 14, 21]
+  planned_lead_probabilities: [0.25, 0.25, 0.30, 0.20]
+  delay_probability: 0.30
+  mean_delay_days: 4
+  pack_sizes: [6, 12, 24]
+  planner_buffer_range: [-0.15, 0.7]
+  planner_cover_weeks_range: [3, 7]
+  planner_history_days: 56
+  review_weekday: 0         # Monday
+
+stockout_model:
+  label_weeks: 2
+  fbeta: 2.0                # a missed stockout is treated as costlier than a false alarm
+
+inventory_policy:
+  service_level: 0.95
+  review_days: 7
+  cycle_cover_days: 28
+  overstock_days: 120
+  lead_time_sd_days: 3.0    # assumption, matches the simulated delay process
+  high_risk_probability: 0.5   # medium risk starts at the stockout model's own alert threshold
+
+forecast_interval: {lower: 0.1, upper: 0.9}
+
+anomaly:
+  history_weeks: 13
+  min_history_weeks: 8
+  robust_z: 3.0
+  min_unit_change: 24       # smaller moves are not worth a planner's time
+  isolation_forest_contamination: 0.01
+  bulk_order_share: 0.6
+
+supplier:
+  min_deliveries: 20
+  late_tolerance_days: 0
+  weights: {on_time: 0.5, lateness: 0.25, lead_time_consistency: 0.25}
+  risk_bands: {high: 60, medium: 80}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+# Source downloads: rebuilt by scripts/build_data.py
+data/raw/*
+!data/raw/.gitkeep
