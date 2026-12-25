@@ -109,7 +109,7 @@ def render() -> None:
         )
         st.markdown(
             f"**Why {forecasting['selected']}?** The models trained on log demand have a lower WAPE, but on validation they under-forecast total demand by around 30%. They predict a typical week and "
-            "miss the large wholesale orders that move most of the stock. A reorder plan built on them would run short. The rule was therefore the lowest validation WAPE among models "
+            "miss the large wholesale orders that move much of the stock. A reorder plan built on them would run short. The rule was therefore the lowest validation WAPE among models "
             f"whose total is within {forecasting['max_abs_bias']:.0%} of actual demand."
         )
         left, right = st.columns(2)
