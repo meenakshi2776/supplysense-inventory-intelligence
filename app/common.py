@@ -34,7 +34,9 @@ def stop_if_not_built() -> None:
 
 def sidebar_notes() -> None:
     with st.sidebar:
-        st.caption(f"Historical data, closing Sunday {as_of():%d %B %Y}. Nothing here is live. {SYNTHETIC_NOTE}")
+        st.caption(
+            f"The demo pages show one retailer's history up to {as_of():%d %B %Y}. {SYNTHETIC_NOTE} To work with current figures, open **Use your own data**."
+        )
         st.caption("Built by Meenakshi Singanamala")
 
 

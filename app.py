@@ -3,7 +3,18 @@
 import streamlit as st
 
 from app.common import sidebar_notes, stop_if_not_built
-from app.views import anomalies, forecasting, methodology, overview, performance, product, reorder, risk, suppliers
+from app.views import (
+    anomalies,
+    forecasting,
+    methodology,
+    overview,
+    own_data,
+    performance,
+    product,
+    reorder,
+    risk,
+    suppliers,
+)
 from src.settings import ROOT
 
 st.set_page_config(page_title="SupplySense", page_icon=":material/inventory_2:", layout="wide")
@@ -12,7 +23,10 @@ st.logo(str(ROOT / "app" / "assets" / "wordmark.svg"), size="large")
 
 navigation = st.navigation(
     {
-        "Monitor": [
+        "Your business": [
+            st.Page(own_data.render, title="Use your own data", icon=":material/upload_file:", url_path="your-data"),
+        ],
+        "Demo: monitor": [
             st.Page(
                 overview.render,
                 title="Executive overview",
@@ -23,7 +37,7 @@ navigation = st.navigation(
             st.Page(risk.render, title="Inventory risk monitor", icon=":material/warning:", url_path="risk"),
             st.Page(anomalies.render, title="Anomaly detection", icon=":material/troubleshoot:", url_path="anomalies"),
         ],
-        "Plan": [
+        "Demo: plan": [
             st.Page(
                 forecasting.render, title="Demand forecasting", icon=":material/show_chart:", url_path="forecasting"
             ),
@@ -32,7 +46,7 @@ navigation = st.navigation(
             ),
             st.Page(product.render, title="Product insights", icon=":material/category:", url_path="product"),
         ],
-        "Evaluate": [
+        "Demo: evaluate": [
             st.Page(
                 suppliers.render, title="Supplier analytics", icon=":material/local_shipping:", url_path="suppliers"
             ),
