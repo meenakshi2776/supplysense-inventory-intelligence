@@ -9,6 +9,7 @@ from src.settings import ROOT
 
 PAGES = [
     "overview",
+    "your-data",
     "forecasting",
     "risk",
     "reorder",
@@ -31,6 +32,9 @@ def main(base: str) -> None:
             page.wait_for_selector("h1")
             page.wait_for_selector("[data-testid=stApp][data-test-script-state=notRunning]")
             page.wait_for_timeout(2500)
+            if name == "your-data":
+                page.get_by_role("radio", name="Try sample data").click(force=True)
+                page.wait_for_timeout(4000)
             if page.locator("[data-testid=stException]").count():
                 raise RuntimeError(f"{name} shows an error")
             page.screenshot(path=folder / f"{name}.png")

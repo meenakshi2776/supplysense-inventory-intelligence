@@ -1,12 +1,28 @@
 # SupplySense: Intelligent Inventory and Supply Chain Risk Intelligence
 
-SupplySense helps a small retailer answer three questions every Monday: what will sell, what is about to run out, and how much to order. It combines demand forecasting, stockout prediction, reorder calculations, anomaly detection and supplier analytics in one Streamlit application.
+SupplySense helps a small retailer answer three questions every Monday: what will sell, what is about to run out, and how much to order. Any business can use it with its own sales records, by uploading a file or linking a Google Sheet that the app re-reads while the page is open. It combines demand forecasting, stockout prediction, reorder calculations, anomaly detection and supplier analytics in one Streamlit application.
 
 **Live application:** https://supplysense-inventory.streamlit.app
 
 [![tests](https://github.com/meenakshi2776/supplysense-inventory-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/meenakshi2776/supplysense-inventory-intelligence/actions/workflows/tests.yml)
 
 ![Executive overview](docs/images/overview.png)
+
+## Use it with your own data
+
+Open **Use your own data** in the app and choose one of these:
+
+- **Upload files:** sales history as CSV or Excel, and current stock if you have it
+- **Google Sheet (live):** paste the link to a shared sheet. The app reads it again every five minutes while the page is open, or when you press a button
+- **Try sample data**
+
+![Order plan from sample data](docs/images/your-data.png)
+
+Sales need three columns: date, product and quantity, covering at least 8 weeks. Column names can differ. You get a four-week forecast, a list of what to order and why, the chance of running short, and any unusual sales last week.
+
+The app tests several simple forecasting methods on *your* past weeks and uses the best one. It does not use the XGBoost model described below, because that model learned from one UK gift shop. Files are held in memory for the session and are not saved by the app. A linked sheet must be viewable by anyone with the link, so leave out private details.
+
+The other pages are a demonstration on historical data.
 
 ## The problem
 
@@ -55,7 +71,7 @@ flowchart TD
     T --> U[Streamlit app]
 ```
 
-The app reads precomputed tables and never trains a model, so it starts quickly and needs only six packages. More in [docs/architecture.md](docs/architecture.md).
+The app reads precomputed tables and never trains a model, so it starts quickly and needs only seven packages. More in [docs/architecture.md](docs/architecture.md).
 
 **Stack:** Python 3.13, pandas, scikit-learn, XGBoost, Streamlit, Plotly, Parquet, pytest, Ruff, GitHub Actions.
 
@@ -171,6 +187,7 @@ src/classification     stockout risk
 src/optimisation       reorder formulas and policy replay
 src/anomaly_detection  demand and write-off anomalies
 src/analytics          supplier scorecard, feature importance
+src/live               reading and forecasting a user's own data
 scripts/               pipeline steps
 data/processed         real data after cleaning, and model outputs
 data/synthetic         simulated stock (not real)
@@ -198,6 +215,7 @@ The full list is in [docs/limitations.md](docs/limitations.md).
 
 ## Future improvements
 
+- Connect directly to billing and point-of-sale systems
 - Connect a real stock ledger and re-evaluate the stockout model on it
 - Forecast wholesale and retail orders separately, using customer history
 - Add purchase and holding costs, and choose order sizes by cost

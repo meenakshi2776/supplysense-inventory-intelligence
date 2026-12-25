@@ -68,6 +68,16 @@ Every flag gets a type and a sentence. If one order is at least 60% of the week,
 
 Score = 100 x (0.50 x on-time rate + 0.25 x (1 - p90 days late / 60) + 0.25 x (1 - lead-time variation)), with each part limited to 0 to 1. On-time rates carry a 95% Wilson interval. Vendors with fewer than 20 deliveries are not rated. The weights are a judgement, set in the config file.
 
+## Forecasts on a user's own data
+
+`src/live` handles data that users upload or link. The demo's XGBoost and stockout models are not applied to it, since they learned from one retailer and from simulated stock.
+
+- **Weeks** are counted back from the last sale date, so the latest week is always complete. Weeks before a product's first sale are blank rather than zero.
+- **Methods compared:** last week, 4-week average, 13-week average, exponential smoothing (0.3) and, with at least 60 weeks before the test weeks, recent sales shaped by the same weeks last year.
+- **Choice:** each method forecasts from up to 12 past weeks, using only earlier sales. The lowest WAPE wins among methods within 10% of total sales, the same rule as in the demo. One method is used for all products. The reported error comes from the same weeks used to choose, so it is slightly optimistic.
+- **Orders** use the same reorder formulas as the demo. Safety stock is based on each product's tested error.
+- **Chance of running short** is the probability, assuming normal errors, that demand during the lead time exceeds stock on hand and on order. It is a formula, not the trained classifier.
+
 ## Main drivers
 
 Permutation importance on validation data. Forecast: mean_8, last_year_smooth, mean_26, mean_4. Stockout: days_cover_4, gap_to_receipt, position_cover_4.

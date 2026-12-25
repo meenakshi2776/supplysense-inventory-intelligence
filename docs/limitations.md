@@ -26,5 +26,11 @@
 - Flags mark unusual weeks, not proven problems. A person should review them.
 - Supplier score weights are a judgement. Lead times also depend on product, destination and contract, which the score does not adjust for.
 
+**A user's own data**
+- "Live" means the linked Google Sheet is read again every five minutes while the page is open. The result is only as current as the sheet. There is no direct link to billing or point-of-sale systems.
+- Linked sheets must be viewable by anyone with the link. There are no accounts, and nothing is saved between visits.
+- Forecasts use simple methods and do not know about festivals, promotions or price changes.
+- The chance of running short assumes normally distributed errors.
+
 **Application**
-- It shows a fixed historical snapshot. There is no live connection, login or write-back.
+- The demo pages show a fixed historical snapshot. There is no login or write-back.

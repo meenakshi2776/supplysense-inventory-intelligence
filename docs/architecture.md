@@ -27,7 +27,23 @@ flowchart TD
 | Train | `scripts/train.py` | Clean tables | Saved models, metrics, backtest predictions |
 | Score | `scripts/score.py` | Clean tables, saved models | Forecasts, risk scores, anomalies |
 
-The app only reads. It recalculates the reorder plan when a user moves a slider, using the same functions in `src/optimisation/policy.py` that the tests cover.
+For the demo pages the app only reads. It recalculates the reorder plan when a user moves a slider, using the same functions in `src/optimisation/policy.py` that the tests cover.
+
+## A user's own data
+
+```mermaid
+flowchart LR
+    U[Uploaded CSV or Excel] --> P[Match columns and clean]
+    G[Shared Google Sheet<br/>read every 5 minutes] --> P
+    P --> W[Weekly sales by product]
+    W --> B[Test methods on past weeks]
+    B --> F[Four-week forecast]
+    F --> R[Reorder policy]
+    P -->|current stock| R
+    R --> O[Order plan on screen and as CSV]
+```
+
+This path runs in the visitor's session and writes nothing to disk. Only `docs.google.com` sheet links are accepted, and redirects may only go to Google's own download hosts, so the server cannot be used to fetch other addresses.
 
 ## Main tables
 
